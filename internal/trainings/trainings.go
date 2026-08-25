@@ -28,12 +28,18 @@ func (t *Training) Parse(datastring string) (err error) {
 	if err != nil {
 		return errors.New("неверный формат шагов")
 	}
+	if steps <= 0 {
+		return errors.New("неверный формат шагов")
+	}
 	t.Steps = steps
 
 	t.TrainingType = parts[1]
 
 	duration, err := time.ParseDuration(parts[2])
 	if err != nil {
+		return errors.New("неверный формат длительности")
+	}
+	if duration <= 0 {
 		return errors.New("неверный формат длительности")
 	}
 	t.Duration = duration
@@ -66,7 +72,7 @@ func (t Training) ActionInfo() (string, error) {
 	result += fmt.Sprintf("Длительность: %.2f ч.\n", t.Duration.Hours())
 	result += fmt.Sprintf("Дистанция: %.2f км.\n", distance)
 	result += fmt.Sprintf("Скорость: %.2f км/ч\n", speed)
-	result += fmt.Sprintf("Сожгли калорий: %.2f", calories)
+	result += fmt.Sprintf("Сожгли калорий: %.2f\n", calories)
 
 	return result, nil
 }

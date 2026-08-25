@@ -9,7 +9,7 @@ type Personal struct {
 }
 
 func (p Personal) Print() {
-	fmt.Println("Имя : ", p.Name)
-	fmt.Println("Вес : ", p.Weight)
-	fmt.Println("Рост : ", p.Height)
+	fmt.Printlf("Имя: %s\n", p.Name)
+	fmt.Printlf("Вес: %.2f\n", p.Weight)
+	fmt.Printlf("Рост: %.2f\n", p.Height)
 }
